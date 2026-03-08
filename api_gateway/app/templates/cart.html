@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">🛒 Giỏ hàng của bạn</h2>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Mã Sách</th>
+                    <th>Số lượng</th>
+                    <th>Hành động</th> </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                <tr>
+                    <td class="fw-bold text-primary">Sách #{{ item.book_id }}</td>
+                    <td>
+                        <span class="badge bg-secondary fs-6">{{ item.quantity }}</span>
+                    </td>
+                    <td>
+                        <a href="/cart/remove/{{ item.id }}/" class="btn btn-sm btn-danger">🗑️ Xóa</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3" class="text-center text-muted py-4">Giỏ hàng trống. Hãy đi mua sắm!</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div class="text-end mt-3 border-top pt-3">
+            <a href="/customer/" class="btn btn-outline-secondary me-2">🔙 Tiếp tục mua</a>
+            {% if cart_items %}
+            <a href="/checkout/" class="btn btn-warning fw-bold">Tiến hành Thanh toán 💳</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

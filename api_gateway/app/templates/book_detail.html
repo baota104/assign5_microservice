@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-md-5">
+        <div class="card shadow-sm border-primary">
+            <div class="card-body">
+                <h3 class="text-primary">{{ book.title }}</h3>
+                <h5 class="text-muted">Tác giả: {{ book.author }}</h5>
+                <h4 class="text-success fw-bold mt-3">Giá: ${{ book.price }}</h4>
+                <form method="POST" action="/cart/add/" class="mt-4">
+                    {% csrf_token %}
+                    <input type="hidden" name="book_id" value="{{ book.id }}">
+                    <div class="input-group">
+                        <input type="number" class="form-control" name="quantity" value="1" min="1">
+                        <button class="btn btn-primary" type="submit">Thêm vào giỏ</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white fw-bold">
+                💬 Đánh giá từ độc giả
+            </div>
+            <div class="card-body">
+                <ul class="list-group mb-4">
+                    {% for r in reviews %}
+                    <li class="list-group-item">
+                        <div class="d-flex justify-content-between">
+                            <strong>Khách hàng #{{ r.customer_id }}</strong>
+                            <span class="text-warning">⭐ {{ r.rating }}/5</span>
+                        </div>
+                        <p class="mb-0 mt-1 text-muted">{{ r.comment }}</p>
+                    </li>
+                    {% empty %}
+                    <li class="list-group-item text-center text-muted">Chưa có đánh giá nào. Hãy là người đầu tiên!</li>
+                    {% endfor %}
+                </ul>
+
+                <h5 class="border-top pt-3">Viết đánh giá của bạn</h5>
+                <form method="POST" action="/submit-review/">
+                    {% csrf_token %}
+                    <input type="hidden" name="book_id" value="{{ book.id }}">
+                    <div class="mb-2">
+                        <label class="form-label">Điểm số (1-5)</label>
+                        <select class="form-select" name="rating">
+                            <option value="5">⭐⭐⭐⭐⭐ Tuyệt vời</option>
+                            <option value="4">⭐⭐⭐⭐ Rất hay</option>
+                            <option value="3">⭐⭐⭐ Bình thường</option>
+                            <option value="2">⭐⭐ Tệ</option>
+                            <option value="1">⭐ Rất tệ</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Cảm nhận của bạn</label>
+                        <textarea class="form-control" name="comment" rows="3" required placeholder="Sách rất hay..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success">Gửi đánh giá 🚀</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4 text-warning">💳 Thanh toán & Đặt hàng</h2>
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="card shadow border-warning">
+            <div class="card-body">
+                <form method="POST" action="/place-order/">
+                    {% csrf_token %}
+                    <h5 class="mb-3">Thông tin Giao hàng</h5>
+                    <div class="mb-3">
+                        <label class="form-label">Địa chỉ nhận hàng</label>
+                        <textarea class="form-control" name="address" rows="3" required placeholder="Nhập số nhà, đường, quận/huyện..."></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Phương thức thanh toán</label>
+                        <select class="form-select" name="payment_method">
+                            <option value="COD">Thanh toán khi nhận hàng (COD)</option>
+                            <option value="CARD">Thẻ tín dụng (Mô phỏng)</option>
+                        </select>
+                    </div>
+                    <hr>
+                    <button type="submit" class="btn btn-success w-100 fs-5">Xác nhận Đặt hàng</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
